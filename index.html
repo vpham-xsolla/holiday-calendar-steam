@@ -194,7 +194,7 @@
   // ---- snowfall on click of a cube ----
   const TAP = {
     original: { count: [26, 32], size: [.9, 2.1], fall: [12, 30], peak: [.95, .95] },
-    subtle: { count: [13, 16], size: [.63, 1.47], fall: [9, 22], peak: [.45, .7] },
+    subtle: { count: [17, 21], size: [.72, 1.68], fall: [10, 25], peak: [.55, .8] },
     faint: { count: [8, 10], size: [.5, 1.15], fall: [7, 18], peak: [.3, .5] },
   };
   const between = ([a, b]) => a + Math.random() * (b - a);
@@ -212,11 +212,11 @@
       f.className = 'flake';
       f.style.cssText = `left:${x}%;top:${y}%;width:${size}%;height:${size}%;margin:${-size / 2}% 0 0 ${-size / 2}%;` +
         `--fall:${(fall / size) * 100}%;--drift:${(drift / size) * 100}%;--peak:${between(t.peak)};` +
-        `--time:${between([800, 1400])}ms;--delay:${Math.random() * 180}ms`;
+        `--time:${between([1200, 2100])}ms;--delay:${Math.random() * 270}ms`;   // 50% slower than the first build
       el.appendChild(f);
       flakes.push(f);
     }
-    setTimeout(() => flakes.forEach((f) => f.remove()), 2400);
+    setTimeout(() => flakes.forEach((f) => f.remove()), 3600);
   }
 
   // ---- falling snow over the page ----
