@@ -35,10 +35,11 @@
   .cube[data-move="shake"] .body { animation: shake 700ms cubic-bezier(.36, .07, .19, .97); }
   .cube[data-move="wobble"] .body { animation: wobble 800ms cubic-bezier(.36, .07, .19, .97); }
   .cube[data-move="bump"] .body { animation: bump 650ms cubic-bezier(.3, .6, .4, 1); }
+  /* a small shiver, less than half the first try's travel (Van, December 2026) */
   @keyframes shake {
-    10% { transform: translateX(-3.5%) rotate(-1.5deg); } 25% { transform: translateX(3.5%) rotate(1.5deg); }
-    40% { transform: translateX(-2.2%) rotate(-.9deg); } 55% { transform: translateX(1.6%) rotate(.6deg); }
-    70% { transform: translateX(-.8%); } 85% { transform: translateX(.4%); } 100% { transform: none; }
+    10% { transform: translateX(-1.4%) rotate(-.5deg); } 25% { transform: translateX(1.4%) rotate(.5deg); }
+    40% { transform: translateX(-.9%) rotate(-.3deg); } 55% { transform: translateX(.6%) rotate(.2deg); }
+    70% { transform: translateX(-.3%); } 85% { transform: translateX(.15%); } 100% { transform: none; }
   }
   @keyframes wobble {
     12% { transform: rotate(-5deg); } 30% { transform: rotate(4deg); } 48% { transform: rotate(-2.5deg); }
@@ -255,7 +256,7 @@
         else { const side = Math.floor(Math.random() * 4); [x, y] = [[u, SPAN.y0], [SPAN.x1, u], [u, SPAN.y1], [SPAN.x0, u]][side]; }
         const size = between(t.size);
         // carried the way the cube was swinging, further for the lighter flakes; a bump throws it up and out to both sides
-        const drift = dir ? dir * between([5, 14]) * (1.4 - size / 3) : from === 'foot' ? between([-9, 9]) : between([-4, 4]);
+        const drift = dir ? dir * between([5, 14]) * (1.4 - size / 3) * (state.move === 'shake' ? .6 : 1) : from === 'foot' ? between([-9, 9]) : between([-4, 4]);
         const lift = from === 'top' && dir === 0 ? -between([4, 9]) : 0;
         const fall = between(t.fall) * (from === 'foot' ? .5 : 1);
         const f = document.createElement('span');
